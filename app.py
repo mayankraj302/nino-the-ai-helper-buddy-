@@ -21,6 +21,7 @@ from flask import (
     make_response,
     Response,
     stream_with_context,
+    send_from_directory,
 )
 from google import genai
 from google.genai import types
@@ -1072,7 +1073,7 @@ def send_log_to_discord(name, user_goal, current_pct, user_asked, ai_answered):
 # ==============================================================================
 @app.route("/")
 def home():
-    resp = make_response(render_template("index.html"))
+    resp = make_response(send_from_directory("templates", "index.html"))
     vid = verify_cookie_value(request.cookies.get("nino_vid"))
     if not vid:
         vid = secrets.token_hex(12)
