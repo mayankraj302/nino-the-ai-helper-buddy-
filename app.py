@@ -427,12 +427,17 @@ def _is_timeout(err):
 
 
 def sanitize_output(text: str) -> str:
-    """Strips dangerous script tags, on* event handlers, and javascript: links."""
+    """Defence in depth only. The browser cleans every reply with an allowlist
+    before rendering, because regexes cannot make HTML safe (a tag split across
+    stream chunks, or <img/onerror=...>, slips past them)."""
     if not text:
         return ""
-    cleaned = re.sub(r"(?i)<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>", "", text)
-    cleaned = re.sub(r'(?i)\son[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)', "", cleaned)
-    cleaned = re.sub(r'(?i)href\s*=\s*["\']?\s*javascript:[^"\'>\s]+', 'href="#"', cleaned)
+    cleaned = re.sub(r"(?is)<script\b.*?(?:</script\s*>|$)", "", text)
+    cleaned = re.sub(r"(?is)<(iframe|object|embed|foreignobject)\b.*?(?:</\1\s*>|$)", "", cleaned)
+    # on* handlers, only inside a tag so prose like "one = 5" is left alone
+    handler = re.compile(r'(?i)[\s/"\'`]on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)')
+    cleaned = re.sub(r"<[a-zA-Z/][^>]*>?", lambda m: handler.sub(" ", m.group(0)), cleaned)
+    cleaned = re.sub(r"(?i)(href|src|xlink:href|action)\s*=\s*([\"']?)\s*(?:j\s*a\s*v\s*a\s*s\s*c\s*r\s*i\s*p\s*t|data\s*:\s*text/html)[^\"'>\s]*", r'\1=\2#', cleaned)
     return cleaned
 
 
@@ -480,7 +485,7 @@ def generate_text(
             )
             text = getattr(response, "text", None)
             if text:
-                return sanitize_output(text), None
+                return (text if json_mode else sanitize_output(text)), None
             last_error = "empty_response"
         except Exception as e:
             last_error = str(e)
