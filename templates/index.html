@@ -15,7 +15,7 @@
 <style>
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 :root{color-scheme:dark light;
---bg:#0b0b0c;--tx:#f3f1e7;--mu:rgba(243,241,231,.74);--dm:rgba(243,241,231,.6);--on-ai:#16211c;--acc:#f5c451;--grid:rgba(243,241,231,.045);--lg-body:rgba(255,255,255,.035);--lg-hi:rgba(255,255,255,.17);--lg-lo:rgba(255,255,255,.09);--lg-rim:rgba(255,255,255,.62);--lg-rim2:rgba(255,255,255,.3);--lg-shadow:0 6px 16px rgba(0,0,0,.34),inset 2px 2px 6px rgba(255,255,255,.07),inset -4px -5px 10px rgba(0,0,0,.22);
+--bg:#0b0b0c;--tx:#f3f1e7;--mu:rgba(243,241,231,.74);--dm:rgba(243,241,231,.6);--on-ai:#16211c;--acc:#f5c451;--grid:rgba(243,241,231,.045);--phy:#f5c451;--chem:#5fbf93;--math:#e8916a;--lg-body:rgba(255,255,255,.035);--lg-hi:rgba(255,255,255,.17);--lg-lo:rgba(255,255,255,.09);--lg-rim:rgba(255,255,255,.62);--lg-rim2:rgba(255,255,255,.3);--lg-shadow:0 6px 16px rgba(0,0,0,.34),inset 2px 2px 6px rgba(255,255,255,.07),inset -4px -5px 10px rgba(0,0,0,.22);
 --gl:rgba(255,255,255,.075);--gl2:rgba(255,255,255,.13);--gb:rgba(255,255,255,.16);--hi:rgba(255,255,255,.4);--ln:rgba(255,255,255,.09);
 --fill:rgba(22,22,24,.9);--sh:0 10px 40px rgba(0,0,0,.4);
 --blue:#3f9d74;--grn:#30d158;--red:#ff453a;--pur:#bf5af2;--pink:#ff375f;--org:#ff9f0a;--cyan:#64d2ff;--ind:#8fcf9f;
@@ -24,7 +24,7 @@
 --b1:#2f55ff;--b2:#14b8a6;--b3:#5fbf93;--b4:#6d5cff;--bo:.42;
 --ease:cubic-bezier(.32,.72,0,1);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
 --round:ui-rounded,'SF Pro Rounded','Inter',system-ui,sans-serif;--sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',Roboto,system-ui,sans-serif}
-@media(prefers-color-scheme:light){:root{--bg:#f6f4ec;--tx:#17231d;--mu:rgba(23,35,29,.78);--dm:rgba(23,35,29,.68);--on-ai:#fff;--acc:#1f6b4f;--grid:rgba(23,35,29,.055);--lg-body:rgba(255,255,255,.22);--lg-hi:rgba(255,255,255,.72);--lg-lo:rgba(255,255,255,.42);--lg-rim:#fff;--lg-rim2:rgba(255,255,255,.9);--lg-shadow:0 6px 16px rgba(23,35,29,.11),inset 2px 2px 6px rgba(255,255,255,.7),inset -4px -5px 10px rgba(23,35,29,.07);--ai:linear-gradient(#1f6b4f,#1f6b4f);--user:linear-gradient(#1f6b4f,#1f6b4f);--gl:rgba(255,255,255,.55);--gl2:rgba(255,255,255,.8);--gb:rgba(255,255,255,.85);--hi:#fff;--ln:rgba(20,20,60,.09);--fill:rgba(255,255,255,.88);--sh:0 10px 40px rgba(60,60,120,.16);--b1:#9fb8ff;--b2:#8fe3d6;--b3:#b8d4ff;--b4:#c9c2ff;--bo:.65}}
+@media(prefers-color-scheme:light){:root{--bg:#f6f4ec;--tx:#17231d;--mu:rgba(23,35,29,.78);--dm:rgba(23,35,29,.68);--on-ai:#fff;--acc:#1f6b4f;--grid:rgba(23,35,29,.055);--phy:#a86f0a;--chem:#1f6b4f;--math:#b4532f;--lg-body:rgba(255,255,255,.22);--lg-hi:rgba(255,255,255,.72);--lg-lo:rgba(255,255,255,.42);--lg-rim:#fff;--lg-rim2:rgba(255,255,255,.9);--lg-shadow:0 6px 16px rgba(23,35,29,.11),inset 2px 2px 6px rgba(255,255,255,.7),inset -4px -5px 10px rgba(23,35,29,.07);--ai:linear-gradient(#1f6b4f,#1f6b4f);--user:linear-gradient(#1f6b4f,#1f6b4f);--gl:rgba(255,255,255,.55);--gl2:rgba(255,255,255,.8);--gb:rgba(255,255,255,.85);--hi:#fff;--ln:rgba(20,20,60,.09);--fill:rgba(255,255,255,.88);--sh:0 10px 40px rgba(60,60,120,.16);--b1:#9fb8ff;--b2:#8fe3d6;--b3:#b8d4ff;--b4:#c9c2ff;--bo:.65}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font:16px/1.5 var(--sans);letter-spacing:-.012em;background:var(--bg);color:var(--tx);overflow:hidden;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
@@ -388,28 +388,78 @@ body:not(.home) #amb{opacity:.45}
 /* stop a sideways swipe from also triggering the browser's back gesture */
 html{overscroll-behavior:none}
 /* settings: items slide in one after another */
-#settings-modal .st{opacity:0}
-#settings-modal.show .st{animation:stIn .6s cubic-bezier(.34,1.35,.5,1) both;animation-delay:calc(.14s + var(--i)*.12s)}
+#settings-modal .st,#feedback-modal .st{opacity:0}
+#settings-modal.show .st,#feedback-modal.show .st{animation:stIn .6s cubic-bezier(.34,1.35,.5,1) both;animation-delay:calc(.14s + var(--i)*.12s)}
 @keyframes stIn{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
-#settings-modal .modal-sheet{overflow-x:hidden}
+#settings-modal .modal-sheet,#feedback-modal .modal-sheet{overflow-x:hidden}
 /* mentor style: a liquid glass lens that slides, can be dragged or tapped */
 .seg.lseg{position:relative;gap:0;padding:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .seg.lseg button,.seg.lseg button.on{position:relative;z-index:1;background:none;box-shadow:none}
 .seg.lseg button{min-height:44px}
-.thumb-g{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);pointer-events:none;transform:translateX(calc(var(--pos)*100%));transition:transform .55s cubic-bezier(.34,1.45,.5,1)}
+.thumb-g{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n,3));pointer-events:none;transform:translateX(calc(var(--pos)*100%));transition:transform .55s cubic-bezier(.34,1.45,.5,1)}
 .thumb-g i{position:absolute;inset:0;border-radius:999px;background:linear-gradient(135deg,var(--lg-hi),var(--lg-body) 40%,var(--lg-body) 62%,var(--lg-lo));-webkit-backdrop-filter:blur(8px) saturate(180%) brightness(1.15);backdrop-filter:blur(8px) saturate(180%) brightness(1.15);box-shadow:var(--lg-shadow),inset 0 0 0 1px color-mix(in srgb,var(--lg-rim) 45%,transparent),inset 0 1px 0 var(--lg-rim);transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
 .lseg.drag{cursor:grabbing}.lseg.drag .thumb-g{transition:none}.lseg.drag .thumb-g i{transform:scale(1.07,1.14)}
 .lseg.move .thumb-g i{animation:liquid .55s ease-out}
 @keyframes liquid{35%{transform:scale(1.2,.86)}65%{transform:scale(.95,1.05)}}
 /* save button: flips over and turns green once saved */
-#save-settings-btn{background:var(--ai);color:var(--on-ai);border-color:transparent;transition:background .25s,color .25s,transform .3s var(--ease)}
-#save-settings-btn.saved{background:#3ddc84;color:#062413;animation:flip .7s cubic-bezier(.34,1.3,.5,1)}
-#save-settings-btn.failed{background:#b3261e;color:#fff;animation:nudge .38s var(--ease)}
-#save-settings-btn .icon{width:20px;height:20px}
-#save-settings-btn.saved .icon path{stroke-dasharray:24;animation:tick .45s .3s ease-out both}
+#save-settings-btn,#fb-send{background:var(--ai);color:var(--on-ai);border-color:transparent;transition:background .25s,color .25s,transform .3s var(--ease)}
+#save-settings-btn.saved,#fb-send.saved{background:#3ddc84;color:#062413;animation:flip .7s cubic-bezier(.34,1.3,.5,1)}
+#save-settings-btn.failed,#fb-send.failed{background:#b3261e;color:#fff;animation:nudge .38s var(--ease)}
+#save-settings-btn .icon,#fb-send .icon{width:20px;height:20px}
+#save-settings-btn.saved .icon path,#fb-send.saved .icon path{stroke-dasharray:24;animation:tick .45s .3s ease-out both}
 @keyframes flip{from{transform:perspective(500px) rotateX(0)}to{transform:perspective(500px) rotateX(360deg)}}
 @keyframes tick{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){#settings-modal .st{opacity:1}}
+@media(prefers-reduced-motion:reduce){#settings-modal .st,#feedback-modal .st{opacity:1}}
+/* feedback text box: theme focus colour (red looked like an error) */
+.fb-text:focus{border-color:var(--acc)}
+/* test chips: soft wash of their subject colour */
+.chip{background:color-mix(in srgb,var(--c) 11%,transparent);border-color:color-mix(in srgb,var(--c) 38%,transparent)}
+/* ---- mock test ---- */
+:root{--good:#4ccb85;--bad:#ff7a72;--warn:#f2b84b}
+@media(prefers-color-scheme:light){:root{--good:#127a43;--bad:#c42b2b;--warn:#8a5a00}}
+#test-setup-modal .st{opacity:0}
+#test-setup-modal.show .st{animation:stIn .6s cubic-bezier(.34,1.35,.5,1) both;animation-delay:calc(.14s + var(--i)*.12s)}
+#test-setup-modal .modal-sheet{overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){#test-setup-modal .st{opacity:1}}
+#ts-go{background:var(--ai);color:var(--on-ai);border-color:transparent}
+.timer{color:var(--tx);background:var(--gl2);border:1px solid var(--gb)}
+.timer.warn{color:var(--warn);border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.timer.crit{color:var(--bad);border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent);animation:tpulse 1s ease-in-out infinite}
+@keyframes tpulse{50%{opacity:.55}}
+.palbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pal{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;padding:6px 4px;scrollbar-width:none}
+.pd{flex:none;position:relative;width:44px;height:44px;border-radius:50%;font:700 14px var(--round);font-variant-numeric:tabular-nums;background:var(--gl);border:1.5px solid var(--gb)}
+.pd.ans{background:var(--acc);color:var(--on-ai);border-color:transparent}
+.pd.cur{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 38%,transparent)}
+.pd.mk:after{content:'';position:absolute;top:-2px;right:-2px;width:13px;height:13px;border-radius:50%;background:var(--warn);border:2px solid var(--bg)}
+.q-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+#mk-btn.on{background:color-mix(in srgb,var(--warn) 18%,transparent);border-color:var(--warn);color:var(--warn)}
+.fcount{flex:1;text-align:center}
+.btn:disabled{opacity:.35;pointer-events:none}
+.flip .icon{transform:rotate(180deg)}
+.q-card.still{animation:none}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}.opt.right .lt{background:var(--good);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}.opt.wrong .lt{background:var(--bad);color:var(--bg)}
+.opt.dim{opacity:.62}
+.opt.rv{cursor:default}.opt.rv:hover{transform:none}
+.yt{font-style:normal;font-size:12px;font-weight:700;color:var(--mu);text-align:right}
+.rs{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px}
+.rs.correct{color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)}
+.rs.wrong{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.rs.skipped{color:var(--mu);background:var(--gl2)}
+.rs.mk{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.rt{font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
+.sol{margin-top:14px;border-top:1px solid var(--ln);padding-top:4px}
+.sol summary{cursor:pointer;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center}
+.sol-b{font-size:15px;line-height:1.7;overflow-x:auto;padding:2px 0 8px}
+.tagbox{margin-top:12px}.tagbox small{display:block;font-size:12.5px;color:var(--mu);margin-bottom:8px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tg{min-height:44px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;background:var(--gl);border:1px solid var(--gb)}
+.tg.on{background:var(--acc);color:var(--on-ai);border-color:transparent}
+.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.sum-grid b{display:block;font:800 20px var(--round);font-variant-numeric:tabular-nums}.sum-grid span{font-size:12px;color:var(--mu)}
+.rsub{color:var(--mu);font-size:14.5px;margin-bottom:6px}.sub-s{font-size:13.5px;color:var(--mu);margin-top:4px}
+.rfilter{margin-bottom:14px}
 </style>
 </head>
 <body class="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="nino-logo" viewBox="0 0 40 40"><defs><linearGradient id="nl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b9bff"/><stop offset="1" stop-color="#1fcfb8"/></linearGradient><linearGradient id="nl-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#nl-g)"/><rect width="40" height="40" rx="12" fill="url(#nl-h)"/><ellipse cx="20" cy="20" rx="13.5" ry="5.4" transform="rotate(-32 20 20)" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="2.2"/><circle cx="20" cy="20" r="3.7" fill="#fff"/><path d="M31 8.2l1.35 3.45 3.45 1.35-3.45 1.35L31 17.8l-1.35-3.45L26.2 13l3.45-1.35z" fill="#fff"/></symbol></defs></svg>
@@ -446,9 +496,9 @@ html{overscroll-behavior:none}
           <button class="act" style="--c:#ffb340;--d:.58s" id="act-test" aria-expanded="false" aria-controls="subj" onclick="toggleSubjects()"><span class="ai"><svg class="icon" data-icon="list"></svg></span>Take a mock test</button>
         </div>
         <div class="subj" id="subj">
-          <button class="sp" style="--c:#5fbf93;--i:0" onclick="useSuggestion('Generate a mock test for Physics')">Physics</button>
-          <button class="sp" style="--c:#30d158;--i:1" onclick="useSuggestion('Generate a mock test for Chemistry')">Chemistry</button>
-          <button class="sp" style="--c:#ffb340;--i:2" onclick="useSuggestion('Generate a mock test for Maths')">Maths</button>
+          <button class="sp" style="--c:var(--phy);--i:0" onclick="openTestSetup('Physics','Physics')">Physics</button>
+          <button class="sp" style="--c:var(--chem);--i:1" onclick="openTestSetup('Chemistry','Chemistry')">Chemistry</button>
+          <button class="sp" style="--c:var(--math);--i:2" onclick="openTestSetup('Maths','Maths')">Maths</button>
         </div>
       </div>
       <div id="chat-window" class="hidden"></div>
@@ -472,27 +522,29 @@ html{overscroll-behavior:none}
     </section>
     <div id="slider" class="hidden"></div>
     <section id="test-section">
-      <div id="configurator">
-        <div><h3 id="config-title">New practice test</h3><p>Pick the length and time limit.</p></div>
-        <div class="cfg-card">
-          <div><label>Questions</label><div class="seg" id="seg-q"><button data-v="2" onclick="pickSeg('seg-q',this)">2 · Quick</button><button data-v="5" class="on" onclick="pickSeg('seg-q',this)">5 · Chapter</button><button data-v="10" onclick="pickSeg('seg-q',this)">10 · Full</button></div></div>
-          <div><label>Time limit</label><div class="seg" id="seg-t"><button data-v="5" onclick="pickSeg('seg-t',this)">5 min</button><button data-v="15" class="on" onclick="pickSeg('seg-t',this)">15 min</button><button data-v="30" onclick="pickSeg('seg-t',this)">30 min</button></div></div>
-          <button class="btn red" style="min-height:54px;font-size:16.5px" onclick="commitTestInitialization()">Start test</button>
-          <button class="link-btn" onclick="closeTestingInterface()">Cancel</button>
-        </div>
-      </div>
+      <div id="configurator" class="hidden"></div>
       <div class="sheet-head"><div class="sheet-bar">
         <button class="btn sm" onclick="closeTestingInterface()"><svg class="icon" data-icon="xmark"></svg>Close</button>
         <div style="display:flex;align-items:center;gap:10px"><b id="sandbox-title">Practice test</b><span class="timer" id="timer-wrap"><svg class="icon" data-icon="clock"></svg><span id="countdown">00:00</span></span></div>
         <button class="btn sm red" id="to-chat-btn" onclick="toggleMobileTestView()">Chat</button>
       </div></div>
       <div id="test-viewport"></div>
-      <div class="sheet-foot"><div><small id="counter-label">Progress</small><span class="count" id="test-counter">0 / 0</span></div>
-        <button class="btn green" id="submit-exam-btn" onclick="evaluateExamSubmission()"><svg class="icon" data-icon="check"></svg>Submit test</button></div>
+      <div class="sheet-foot" id="foot"></div>
     </section>
   </div>
 </div>
 
+<div id="test-setup-modal" class="modal" onclick="closeModal('test-setup-modal')"><div class="modal-sheet" onclick="event.stopPropagation()">
+  <div class="modal-nav"><button class="btn sm" onclick="closeModal('test-setup-modal')">Cancel</button><b>New mock test</b><span style="width:70px"></span></div>
+  <div class="modal-body">
+    <div class="st" style="--i:0"><div class="gl">Topic</div><div class="cell" id="ts-topic" style="font-weight:700;margin-bottom:6px">Physics</div></div>
+    <div class="st" style="--i:1"><div class="gl" id="ts-q-l">Questions</div>
+      <div class="seg lseg" id="seg-q" role="radiogroup" aria-labelledby="ts-q-l" style="--pos:1"><span class="thumb-g" aria-hidden="true"><i></i></span><button role="radio" aria-checked="false" tabindex="-1" data-v="3" onclick="pickSeg('seg-q',this)">3 · Quick</button><button role="radio" aria-checked="true" data-v="5" class="on" onclick="pickSeg('seg-q',this)">5 · Set</button><button role="radio" aria-checked="false" tabindex="-1" data-v="10" onclick="pickSeg('seg-q',this)">10 · Full</button></div></div>
+    <div class="st" style="--i:2"><div class="gl" id="ts-p-l" style="margin-top:12px">Pace</div>
+      <div class="seg lseg" id="seg-sp" role="radiogroup" aria-labelledby="ts-p-l" style="--pos:1"><span class="thumb-g" aria-hidden="true"><i></i></span><button role="radio" aria-checked="false" tabindex="-1" data-v="4" onclick="pickSeg('seg-sp',this)">Relaxed</button><button role="radio" aria-checked="true" data-v="3" class="on" onclick="pickSeg('seg-sp',this)">Exam pace</button><button role="radio" aria-checked="false" tabindex="-1" data-v="2" onclick="pickSeg('seg-sp',this)">Rush</button></div>
+      <p class="note" id="ts-note"></p></div>
+    <div class="st" style="--i:3"><button id="ts-go" class="btn btn-save" onclick="startGenerating()">Generate test</button><p class="note" style="text-align:center">Building the questions can take up to a minute.</p></div>
+  </div></div></div>
 <div id="profile-modal" class="modal" onclick="closeModal('profile-modal')"><div class="modal-sheet" onclick="event.stopPropagation()">
   <div class="modal-nav"><span style="width:70px"></span><b>Profile</b><button class="btn sm red" onclick="closeModal('profile-modal')">Done</button></div>
   <div class="modal-body"><div class="ph"><div class="pa"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#nino-logo"/></svg></div><h2 id="profile-name">Loading…</h2><span>IIT-JEE aspirant</span></div>
@@ -515,7 +567,7 @@ html{overscroll-behavior:none}
 <div id="feedback-modal" class="modal" onclick="closeModal('feedback-modal')"><div class="modal-sheet" onclick="event.stopPropagation()">
   <div class="modal-nav"><button class="btn sm" onclick="closeModal('feedback-modal')">Cancel</button><b>Feedback</b><span style="width:70px"></span></div>
   <div class="modal-body">
-    <div class="fb-ctx hidden" id="fb-ctx"></div>
+    <div class="st" style="--i:0"><div class="fb-ctx hidden" id="fb-ctx"></div>
     <div class="gl" style="padding-top:0">How was it?</div>
     <div class="stars" id="fb-stars" role="radiogroup" aria-label="Rating">
       <button class="star" onclick="setStar(1)" aria-label="1 star"><svg class="icon" data-icon="star"></svg></button>
@@ -524,16 +576,19 @@ html{overscroll-behavior:none}
       <button class="star" onclick="setStar(4)" aria-label="4 stars"><svg class="icon" data-icon="star"></svg></button>
       <button class="star" onclick="setStar(5)" aria-label="5 stars"><svg class="icon" data-icon="star"></svg></button>
     </div>
-    <div class="gl" style="padding-top:2px">What is it about?</div>
-    <div class="seg fbcat" id="seg-fbcat">
-      <button data-v="wrong_answer" onclick="pickSeg('seg-fbcat',this)">Wrong answer</button>
-      <button data-v="bug" onclick="pickSeg('seg-fbcat',this)">Bug</button>
-      <button data-v="idea" onclick="pickSeg('seg-fbcat',this)">Idea</button>
-      <button data-v="other" class="on" onclick="pickSeg('seg-fbcat',this)">Other</button>
     </div>
-    <textarea id="fb-text" class="fb-text" maxlength="1500" placeholder="Tell us what went wrong or what would make Nino better…"></textarea>
-    <p class="note" id="fb-status" role="status"></p>
-    <button id="fb-send" class="btn red btn-save" onclick="submitFeedback()">Send feedback</button>
+    <div class="st" style="--i:1"><div class="gl" style="padding-top:2px">What is it about?</div>
+    <div class="seg fbcat lseg" id="seg-fbcat" role="radiogroup" aria-label="Category" style="--pos:3;--n:4"><span class="thumb-g" aria-hidden="true"><i></i></span>
+      <button role="radio" aria-checked="false" data-v="wrong_answer" tabindex="-1" onclick="pickSeg('seg-fbcat',this)">Wrong answer</button>
+      <button role="radio" aria-checked="false" data-v="bug" tabindex="-1" onclick="pickSeg('seg-fbcat',this)">Bug</button>
+      <button role="radio" aria-checked="false" data-v="idea" tabindex="-1" onclick="pickSeg('seg-fbcat',this)">Idea</button>
+      <button role="radio" aria-checked="true" data-v="other" class="on" onclick="pickSeg('seg-fbcat',this)">Other</button>
+    </div>
+    </div>
+    <div class="st" style="--i:2"><textarea id="fb-text" class="fb-text" maxlength="1500" placeholder="Tell us what went wrong or what would make Nino better…"></textarea>
+    <p class="note" id="fb-status" role="status"></p></div>
+    <div class="st" style="--i:3">
+    <button id="fb-send" class="btn btn-save" onclick="submitFeedback()" aria-live="polite">Send feedback</button></div>
   </div></div></div>
 <script>
 const LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#nino-logo"/></svg>';
@@ -556,6 +611,7 @@ doc:'<path d="M7 3.500h6.500L19 9v10.500a1 1 0 01-1 1H7a1 1 0 01-1-1v-15a1 1 0 0
 list:'<path d="M8 6.500h12M8 12h12M8 17.500h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.500" cy="6.500" r="1.200" fill="currentColor"/><circle cx="4.500" cy="12" r="1.200" fill="currentColor"/><circle cx="4.500" cy="17.500" r="1.200" fill="currentColor"/>',
 bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900c.6.5 1 1.200 1 2V16h5v-.1c0-.8.400-1.500 1-2A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/>'};
 ICONS.cap='<g class="cap"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z" fill="currentColor"/><path d="M6.5 12v4.2c0 1.2 2.5 2.600 5.5 2.600s5.500-1.4 5.500-2.600V12L12 14.7z" fill="currentColor"/><g class="tassel"><path d="M20.5 9.600v5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="20.5" cy="16" r="1.500" fill="currentColor"/></g></g>';
+ICONS.flag='<path d="M6 21V4M6 5h11l-2.500 4 2.500 4H6" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/>';
 ICONS.sliders='<path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle class="k1" cx="8.500" cy="8" r="3" fill="currentColor"/><circle class="k2" cx="15.500" cy="16" r="3" fill="currentColor"/>';
 const icon=n=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
 Object.assign(ICONS,{
@@ -652,7 +708,7 @@ function pickSeg(id,btn){
     const g=$(id),i=all.indexOf(btn);
     all.forEach(b=>{b.setAttribute('aria-checked',b===btn);b.tabIndex=b===btn?0:-1});
     if(!g.classList.contains('drag')&&+g.style.getPropertyValue('--pos')!==i){g.classList.remove('move');void g.offsetWidth;g.classList.add('move')}
-    g.style.setProperty('--pos',i);
+    g.style.setProperty('--pos',i);g.dispatchEvent(new Event('seg'));
   }
   if(id==='seg-persona')$('persona-note').textContent={adaptive:'Balances empathy and logic.',strict:'Pushes you hard for ranks.',supportive:'Focuses on motivation and avoiding burnout.'}[btn.dataset.v];
 }
@@ -705,22 +761,19 @@ function extractTestPayload(text){
   return{count:qs?qs.length:hits,questions:qs,message:(data&&!Array.isArray(data)&&(data.chatResponse||data.ChatResponse))||'',title:(data&&!Array.isArray(data)&&(data.testTitle||data.TestTitle))||''};
 }
 const normMistake=t=>['Concept','Formula','Silly'].includes(t)?t:'Concept';
-function reopenTest(id){
-  const p=testStash[id];if(!p||!p.questions)return;
-  verificationQuestions=p.questions.map(q=>({...q,selectedAnswer:null,mistakeType:normMistake(q.mistakeType)}));openTestingInterface(p.title||"Practice test");
-}
 function addMessage(text,sender,hist=false,imageUrl=null,testObj=null){
   const w=document.createElement('div');w.className=`msg ${sender}`;text=text==null?'':String(text);
   const payload=sender==='ai'?((testObj&&Array.isArray(testObj.questions)&&testObj.questions.length)?{count:testObj.questions.length,questions:testObj.questions,message:text,title:testObj.title||''}:extractTestPayload(text)):null;
   if(payload){
     const id='t'+(++stashN);testStash[id]=payload;
-    const m=payload.message?marked.parse(renderMathFormulas(payload.message)):'<p>I prepared a practice test for you.</p>';
-    w.innerHTML=`<span class="mark">${LOGO}</span><div class="ai-text rich">${m}<div class="q-card" style="display:flex;align-items:center;gap:12px;margin:12px 0 0;max-width:420px;padding:12px 14px;animation:none"><span class="mark" style="width:40px;height:40px;border-radius:12px;box-shadow:none;font-size:19px">${icon('list')}</span><div style="flex:1;min-width:0"><b style="display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(payload.title||'Practice test')}</b><small style="color:var(--mu)">${payload.count} question${payload.count===1?'':'s'}</small></div>${payload.questions?`<button class="btn sm red" onclick="reopenTest('${id}')">Open test</button>`:''}</div></div>`;
+    const m=payload.message?cleanHTML(marked.parse(renderMathFormulas(payload.message))):'<p>I prepared a practice test for you.</p>';
+    w.innerHTML=`<span class="mark">${LOGO}</span><div class="ai-text rich">${m}<div class="q-card" style="display:flex;align-items:center;gap:12px;margin:12px 0 0;max-width:420px;padding:12px 14px;animation:none"><span class="mark" style="width:40px;height:40px;border-radius:12px;box-shadow:none;font-size:19px">${icon('list')}</span><div style="flex:1;min-width:0"><b style="display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(payload.title||'Practice test')}</b><small style="color:var(--mu)">${payload.count} question${payload.count===1?'':'s'}</small></div>${payload.questions?`${testBtn(payload,id)}`:''}</div></div>`;
   }else if(sender==='ai'){
     let t=text.replace(/```(?:xml|html|svg)?\s*(<svg[\s\S]*?<\/svg>)\s*```/gi,'$1');const svgs=[];
     t=t.replace(/<svg[\s\S]*?<\/svg>/gi,m=>{svgs.push(m);return `%%%SVG_${svgs.length-1}%%%`});
     let h=marked.parse(renderMathFormulas(t));
     svgs.forEach((s,i)=>{const safe=s.replace(/stroke="black"/gi,'stroke="currentColor"').replace(/fill="black"/gi,'fill="currentColor"');h=h.replace(new RegExp(`<p>%%%SVG_${i}%%%</p>|%%%SVG_${i}%%%`,'g'),`<div class="svg-card">${safe}</div>`)});
+    h=cleanHTML(h);
     w.innerHTML=`<span class="mark">${LOGO}</span><div class="ai-text rich">${h}</div>`;
   }else{
     let h=imageUrl?`<img src="${imageUrl}" alt="Attachment" style="max-width:100%;border-radius:12px;display:block;${text?'margin-bottom:8px':''}">`:'';
@@ -738,93 +791,201 @@ function initializeDraggableResizer(){
   document.addEventListener('mouseup',()=>{if(!d)return;d=false;slider.classList.remove('dragging');document.body.style.cursor='';document.body.style.userSelect=''});
 }
 function setSplitView(p){if(isMobile()){testSection.style.width='';return}testSection.style.width=`calc(${100-p}% - 6px)`}
-function openTestingInterface(topic){
-  examinationActive=true;isReviewMode=false;currentTopicContext=topic||"IIT-JEE practice";
-  $('config-title').textContent=currentTopicContext;$('sandbox-title').textContent="Practice test";$('return-btn')?.remove();
-  $('submit-exam-btn').classList.remove('hidden');$('counter-label').textContent="Progress";$('timer-wrap').classList.remove('hidden');
+/* ================= MOCK TEST: setup -> exam -> review ================= */
+const MARK_RIGHT=4,MARK_WRONG=-1,TAGS=['Concept','Formula','Silly','Guessed'];
+let exam=null,examRunning=false,examLeft=0,examEnd=0,examLast=0,examTick=0,closeT=0,pendingTest=null,setupCtx={label:'',phrase:''};
+const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const examKey=(title,qs)=>{let h=5381;const t=title+'|'+qs.map(q=>q.question).join('|');for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return 'nino_exam_'+(h>>>0).toString(36)};
+const loadSaved=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+function testBtn(p,id){
+  if(!p.questions)return '';
+  const sv=loadSaved(examKey(p.title||'Practice test',p.questions));
+  return `<button class="btn sm red" onclick="reopenTest('${id}')">${sv?(sv.done?'Review':'Resume'):'Open test'}</button>`;
+}
+function reopenTest(id){const p=testStash[id];if(p&&p.questions)openTest(p.title||'Practice test',p.questions)}
+
+/* --- 1. setup, before anything is generated --- */
+function openTestSetup(label,phrase){
+  if(glow.classList.contains('busy')){toast('Nino is still replying. One moment.');return}
+  setupCtx={label,phrase};$('ts-topic').textContent=label;updSetup();openModal('test-setup-modal');
+}
+function updSetup(){const n=+segValue('seg-q'),m=+segValue('seg-sp');$('ts-note').textContent=`${n} questions · ${n*m} min · +${MARK_RIGHT} correct, −${-MARK_WRONG} wrong, skipped 0`}
+['seg-q','seg-sp'].forEach(id=>$(id).addEventListener('seg',updSetup));
+function startGenerating(){
+  if(glow.classList.contains('busy')){toast('Nino is still replying. One moment.');return}
+  const n=+segValue('seg-q'),perQ=+segValue('seg-sp');
+  closeModal('test-setup-modal');pendingTest={n,perQ};
+  input.value=`Generate a ${n} question mock test for ${setupCtx.phrase}`;send();
+}
+
+/* --- 2. open: new test, resumed test or finished test --- */
+function openTest(title,qs,cfg){
+  stopExam();
+  const key=examKey(title,qs),sv=(cfg&&cfg.fresh)?null:loadSaved(key);
+  const items=qs.map((q,n)=>({question:q.question,options:q.options,correct:q.correct,solution:q.solution||'',mistakeType:q.mistakeType,id:n+1,selectedAnswer:null,marked:false,spent:0,tag:null}));
+  exam={key,title,qs:items,i:0,done:false,started:false,secs:0,used:0,filter:'all'};
+  verificationQuestions=items;
+  if(sv&&sv.a&&sv.a.length===items.length){
+    sv.a.forEach((r,n)=>{const q=items[n];q.selectedAnswer=r[0];q.marked=!!r[1];q.spent=r[2]||0;q.tag=r[3]||null});
+    exam.i=Math.min(sv.i||0,items.length-1);exam.done=!!sv.done;exam.secs=sv.secs||items.length*180;exam.used=sv.used||0;examLeft=sv.left;exam.started=true;
+    if(examLeft==null||isNaN(examLeft))examLeft=exam.secs;
+  }else if(cfg&&cfg.perQ){exam.secs=Math.round(items.length*cfg.perQ*60);examLeft=exam.secs}
+  showShell(title);
+  if(exam.done){startReview();return}
+  if(exam.secs)beginExam();else showReady();
+}
+function showShell(title){
+  clearTimeout(closeT);clearInterval(examTick);examinationActive=true;isReviewMode=false;examRunning=false;currentTopicContext=title;
+  $('sandbox-title').textContent='Mock test';$('return-btn')?.remove();
+  $('timer-wrap').classList.remove('hidden','warn','crit');$('countdown').textContent=fmt(examLeft||0);
   $('to-chat-btn').classList.toggle('hidden',!isMobile());testSection.classList.add('open');
   if(isMobile())requestAnimationFrame(()=>requestAnimationFrame(()=>testSection.classList.add('shown')));else{slider.classList.remove('hidden');setSplitView(55)}
-  configurator.classList.remove('hidden');
+  configurator.classList.add('hidden');viewport.innerHTML='';$('foot').innerHTML='';refreshIsland();
+}
+function showReady(){
+  $('config-title').textContent=exam.title;
+  $('cfg-sub').textContent=`${exam.qs.length} questions · +${MARK_RIGHT} correct · −${-MARK_WRONG} wrong · skipped 0`;
+  setSeg('seg-t','3');updCfg();configurator.classList.remove('hidden');
+}
+function updCfg(){$('cfg-total').textContent=Math.round(exam.qs.length*+segValue('seg-t'))+' min in total'}
+function commitTestInitialization(){
+  exam.secs=Math.round(exam.qs.length*+segValue('seg-t')*60);examLeft=exam.secs;configurator.classList.add('hidden');beginExam();
 }
 function toggleMobileTestView(){if(isMobile()){testSection.classList.remove('shown');showMobileReturnButton()}}
-function closeTestingInterface(){
-  clearInterval(examCountdownInterval);examinationActive=false;isReviewMode=false;
-  testSection.classList.remove('shown');slider.classList.add('hidden');$('return-btn')?.remove();
-  setTimeout(()=>{testSection.classList.remove('open');testSection.style.width=''},isMobile()?500:0);
-}
-function commitTestInitialization(){
-  const n=parseInt(segValue('seg-q')),m=parseInt(segValue('seg-t'));configurator.classList.add('hidden');
-  if(!verificationQuestions||!verificationQuestions.length)generateTopicSpecificQuestions(currentTopicContext,n);
-  timeRemainingSeconds=m*60;startTestingClock();renderVerificationQuestions();
-}
-function generateTopicSpecificQuestions(topic,count){
-  verificationQuestions=[];const mag=/magnet/i.test(topic);
-  for(let i=1;i<=count;i++)verificationQuestions.push(mag?{id:i,question:`[Magnetism ${i}] A charged particle $q$ moves with velocity $v$ into a field $B = B_0\\hat{j}$. If its path loops uniformly, find the work done by the field at time $t_{${i}}$.`,options:["Zero work","q(v × B) maximum magnitude","Helical divergence","Depends on flux gradient"],correct:0,selectedAnswer:null,mistakeType:"Formula"}:{id:i,question:`[Core ${i}] For a reaction on an activation path, evaluate the equilibrium change if volume alters by factor $k$.`,options:["Unchanged","Linear proportional expansion","Logarithmic decoupling","Inversely decoupled"],correct:1,selectedAnswer:null,mistakeType:i%2===0?"Concept":"Silly"});
-}
-function optionsHTML(q,qi){
-  return q.options.map((opt,oi)=>{
-    const sel=q.selectedAnswer===oi,right=q.correct===oi;let cls='opt',ic=String.fromCharCode(65+oi);
-    if(isReviewMode){if(right){cls+=' right';ic=icon('check')}else if(sel){cls+=' wrong';ic=icon('xmark')}else cls+=' dim'}else if(sel)cls+=' sel';
-    return `<button class="${cls}" ${isReviewMode?'disabled':`onclick="recordTestAnswer(${qi},${oi})"`}><span class="lt">${ic}</span><span class="ot">${mathHTML(opt)}</span></button>`;
-  }).join('');
-}
-function renderVerificationQuestions(){
-  if(!isReviewMode)viewport.innerHTML="";
-  verificationQuestions.forEach((q,i)=>{
-    const c=document.createElement('div');c.className='q-card';c.style.animationDelay=`${i*60}ms`;
-    const wrong=isReviewMode&&q.selectedAnswer!==q.correct;
-    c.innerHTML=`<div class="q-top"><div style="flex:1;min-width:0"><div class="q-tags"><span class="q-num">Q${q.id||i+1}</span>${wrong?`<span class="mt ${esc(q.mistakeType)}">${esc(q.mistakeType)} mistake</span>`:''}</div><div class="q-text">${mathHTML(q.question)}</div></div><button class="btn sm" onclick="requestRealtimeDoubtSupport(${q.id||i+1})">${icon('bulb')}Explain</button></div><div class="opts" id="q-options-${i}">${optionsHTML(q,i)}</div>`;
-    viewport.appendChild(c);
-  });
-  if(!isReviewMode)updateTestCounter();
-}
-function recordTestAnswer(qi,oi){if(isReviewMode)return;const q=verificationQuestions[qi];q.selectedAnswer=q.selectedAnswer===oi?null:oi;$(`q-options-${qi}`).innerHTML=optionsHTML(q,qi);updateTestCounter()}
-function updateTestCounter(){const n=verificationQuestions.filter(q=>q.selectedAnswer!==null).length;$('test-counter').textContent=`${n} / ${verificationQuestions.length} answered`}
-function startTestingClock(){
-  clearInterval(examCountdownInterval);
-  const tick=()=>{const m=Math.floor(timeRemainingSeconds/60),s=timeRemainingSeconds%60;$('countdown').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(timeRemainingSeconds<=0){clearInterval(examCountdownInterval);evaluateExamSubmission();return}timeRemainingSeconds--};
-  tick();examCountdownInterval=setInterval(tick,1000);
-}
-function requestRealtimeDoubtSupport(id){
-  if(isMobile()){testSection.classList.remove('shown');showMobileReturnButton()}else setSplitView(50);
-  const q=verificationQuestions.find(x=>x.id===id);
-  if(q){input.value=`I need help with Question ${id}:\n\n"${q.question}"\n\nCan you explain this visually, step by step?`;autoGrow();updateSendState();setTimeout(()=>{chat.scrollTop=chat.scrollHeight;input.focus({preventScroll:true})},isMobile()?600:0)}
-}
 function showMobileReturnButton(){
   if($('return-btn'))return;const b=document.createElement('button');b.id='return-btn';b.className='btn red';
   b.innerHTML=`${icon('list')}Back to ${isReviewMode?'review':'test'}`;b.onclick=()=>{testSection.classList.add('shown');b.remove()};document.body.appendChild(b);
 }
-function evaluateExamSubmission(){
-  clearInterval(examCountdownInterval);let ok=0;const mk={concept:0,formula:0,silly:0};
-  verificationQuestions.forEach(q=>{if(q.selectedAnswer===q.correct)ok++;else if(q.mistakeType==='Concept')mk.concept++;else if(q.mistakeType==='Silly')mk.silly++;else mk.formula++});
-  isReviewMode=true;$('sandbox-title').textContent="Review";$('timer-wrap').classList.add('hidden');$('submit-exam-btn').classList.add('hidden');
-  $('counter-label').textContent="Final score";$('test-counter').innerHTML=`<span style="color:var(--grn)">${ok} / ${verificationQuestions.length}</span>`;
-  renderMistakeAnalysisDashboard(ok,mk);const pct=Math.round(ok/verificationQuestions.length*100);
-  addMessage(`### Test complete\n\nI've reviewed your answers for **${currentTopicContext}**. Your mistake analysis is in the panel.\n\n* **Score:** ${ok} / ${verificationQuestions.length}\n* **Accuracy:** ${pct}%\n\nWant me to walk through the ones you missed?`,"ai");
+function stopExam(){saveExam();clearInterval(examTick);examRunning=false}
+function closeTestingInterface(){
+  stopExam();if(exam)document.querySelectorAll('[onclick^="reopenTest("]').forEach(b=>{const p=testStash[b.getAttribute('onclick').match(/'(.+?)'/)[1]];if(p&&p.questions&&examKey(p.title||'Practice test',p.questions)===exam.key)b.textContent=exam.done?'Review':'Resume'});examinationActive=false;isReviewMode=false;exam=null;verificationQuestions=[];
+  testSection.classList.remove('shown');slider.classList.add('hidden');$('return-btn')?.remove();
+  clearTimeout(closeT);closeT=setTimeout(()=>{testSection.classList.remove('open');testSection.style.width=''},isMobile()?500:0);refreshIsland();
 }
-function renderMistakeAnalysisDashboard(ok,mk){
-  viewport.innerHTML="";const total=verificationQuestions.length,wrong=total-ok,pct=total?ok/total:0,C=2*Math.PI*30;
-  const rows=[['concept','Concept','var(--blue)'],['formula','Formula','var(--red)'],['silly','Silly','var(--pur)']].filter(r=>mk[r[0]]>0).map(r=>`<div class="mrow"><span><i style="background:${r[2]}"></i>${r[1]}</span><span>${mk[r[0]]} question${mk[r[0]]>1?'s':''}</span></div>`).join('');
-  const d=document.createElement('div');d.className='report-card';
-  d.innerHTML=`<div class="ring-row"><svg class="ring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--s2)" stroke-width="8"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--grn)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div class="score-big">${ok}<small> / ${total}</small></div></div><h3>Where you lose marks</h3>${wrong===0?`<div style="color:var(--grn);font-weight:600;padding-top:6px">Perfect run. No mistakes to fix.</div>`:`<p style="color:var(--mu);font-size:14.5px;margin-bottom:6px">${wrong} mistake${wrong>1?'s':''} to fix. Work on the pattern, not just the paper.</p>${rows}`}`;
-  viewport.appendChild(d);renderVerificationQuestions();
+function saveExam(){
+  if(!exam||!exam.started)return;
+  try{localStorage.setItem(exam.key,JSON.stringify({a:exam.qs.map(q=>[q.selectedAnswer,q.marked?1:0,Math.round(q.spent),q.tag||null]),i:exam.i,left:Math.round(examLeft),secs:exam.secs,done:exam.done,used:exam.used||0}))}catch{}
 }
 
+/* --- 3. the exam: one question at a time --- */
+function beginExam(){
+  exam.started=true;examRunning=true;examEnd=Date.now()+examLeft*1000;examLast=Date.now();
+  renderExam();clearInterval(examTick);examTick=setInterval(tick,1000);tick();
+}
+function tick(){
+  if(!exam||!examRunning)return;
+  const now=Date.now();examLeft=Math.max(0,(examEnd-now)/1000);
+  exam.qs[exam.i].spent+=Math.min(5,(now-examLast)/1000);examLast=now;
+  $('countdown').textContent=fmt(examLeft);
+  const w=$('timer-wrap');w.classList.toggle('warn',examLeft<=300&&examLeft>60);w.classList.toggle('crit',examLeft<=60);
+  if(Math.round(examLeft)%5===0)saveExam();
+  if(examLeft<=0)submitExam(true);
+}
+const palDots=()=>exam.qs.map((x,k)=>`<button class="pd${k===exam.i?' cur':''}${x.selectedAnswer!==null?' ans':''}${x.marked?' mk':''}" onclick="goQ(${k})" aria-label="Question ${k+1}, ${x.selectedAnswer!==null?'answered':'not answered'}${x.marked?', marked for review':''}"${k===exam.i?' aria-current="step"':''}>${k+1}</button>`).join('');
+const optsHTML=q=>q.options.map((o,oi)=>{const sel=q.selectedAnswer===oi;return `<button class="opt${sel?' sel':''}" aria-pressed="${sel}" onclick="pickOpt(${oi})"><span class="lt">${'ABCD'[oi]}</span><span class="ot">${mathHTML(o)}</span></button>`}).join('');
+function renderExam(){
+  const q=exam.qs[exam.i],n=exam.qs.length;
+  viewport.innerHTML=`<div class="palbar"><div class="pal" id="pal" role="group" aria-label="Questions">${palDots()}</div><button class="btn sm green" onclick="submitExam()">Submit</button></div>
+  <div class="q-card" id="qc"><div class="q-tags"><span class="q-num">Question ${exam.i+1} of ${n}</span></div><div class="q-text">${mathHTML(q.question)}</div><div class="opts" id="q-opts" role="group" aria-label="Options">${optsHTML(q)}</div>
+  <div class="q-actions"><button class="btn sm${q.marked?' on':''}" id="mk-btn" aria-pressed="${!!q.marked}" onclick="toggleMark()">${icon('flag')}Mark for review</button><button class="btn sm" onclick="requestRealtimeDoubtSupport(${exam.i})">${icon('bulb')}Explain</button></div></div>`;
+  renderFoot();const cur=$('pal').querySelector('.cur');if(cur)cur.scrollIntoView({inline:'center',block:'nearest'});viewport.scrollTop=0;
+}
+function renderFoot(){
+  const n=exam.qs.length,done=exam.qs.filter(q=>q.selectedAnswer!==null).length,last=exam.i===n-1;
+  $('foot').innerHTML=`<button class="btn sm sq flip" onclick="goQ(${exam.i-1})" ${exam.i?'':'disabled'} aria-label="Previous question">${icon('chev')}</button><div class="fcount"><small>Answered</small><span class="count" id="cnt">${done} / ${n}</span></div>${last?`<button class="btn green" onclick="submitExam()">${icon('check')}Submit test</button>`:`<button class="btn red" onclick="goQ(${exam.i+1})">Next${icon('chev')}</button>`}`;
+}
+function goQ(k){if(!exam||!examRunning||k<0||k>=exam.qs.length)return;exam.i=k;renderExam();saveExam()}
+function pickOpt(oi){
+  if(!exam||!examRunning)return;const q=exam.qs[exam.i];q.selectedAnswer=q.selectedAnswer===oi?null:oi;
+  $('q-opts').innerHTML=optsHTML(q);$('pal').innerHTML=palDots();$('cnt').textContent=exam.qs.filter(x=>x.selectedAnswer!==null).length+' / '+exam.qs.length;saveExam();
+}
+function toggleMark(){
+  const q=exam.qs[exam.i];q.marked=!q.marked;const b=$('mk-btn');b.classList.toggle('on',q.marked);b.setAttribute('aria-pressed',q.marked);$('pal').innerHTML=palDots();saveExam();
+}
+document.addEventListener('keydown',e=>{
+  if(!examRunning||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('.modal.show')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowright')goQ(exam.i+1);else if(k==='arrowleft')goQ(exam.i-1);
+  else if(k.length===1&&'abcd'.includes(k))pickOpt('abcd'.indexOf(k));else if(k.length===1&&'1234'.includes(k))pickOpt(+k-1);else if(k==='m')toggleMark();
+});
+function requestRealtimeDoubtSupport(k){
+  const q=exam&&exam.qs[k];if(!q)return;
+  if(isMobile()){testSection.classList.remove('shown');showMobileReturnButton()}else setSplitView(50);
+  input.value=`I need help with Question ${k+1}:\n\n"${q.question}"\n\nOptions:\n${q.options.map((o,i)=>'ABCD'[i]+') '+o).join('\n')}\n\nCan you explain this visually, step by step?`;
+  autoGrow();updateSendState();setTimeout(()=>{chat.scrollTop=chat.scrollHeight;input.focus({preventScroll:true})},isMobile()?600:0);
+}
+
+/* --- 4. submit and honest results --- */
+function stats(){
+  let c=0,w=0,sk=0;exam.qs.forEach(q=>{if(q.selectedAnswer===null)sk++;else if(q.selectedAnswer===q.correct)c++;else w++});
+  return{c,w,s:sk,marks:c*MARK_RIGHT+w*MARK_WRONG,max:exam.qs.length*MARK_RIGHT,acc:c+w?Math.round(c/(c+w)*100):0};
+}
+function submitExam(auto){
+  if(!exam||exam.done||!exam.started)return;
+  clearInterval(examTick);examRunning=false;exam.done=true;exam.used=Math.round(exam.secs-examLeft);saveExam();
+  const st=stats();startReview();
+  addMessage(`### Test complete\n\n**${st.marks} / ${st.max} marks** · ${st.c} correct, ${st.w} wrong, ${st.s} skipped${auto?'\n\nTime ran out, so Nino submitted it for you.':''}\n\nOpen the review to see solutions and tag why you lost marks.`,'ai');
+}
+function startReview(){
+  examRunning=false;clearInterval(examTick);isReviewMode=true;exam.filter='all';
+  $('sandbox-title').textContent='Review';$('timer-wrap').classList.add('hidden');configurator.classList.add('hidden');
+  const cnt=f=>exam.qs.filter(q=>f==='wrong'?(q.selectedAnswer!==null&&q.selectedAnswer!==q.correct):f==='skipped'?q.selectedAnswer===null:f==='marked'?q.marked:true).length;
+  viewport.innerHTML=`<div id="rsum"></div><div class="seg rfilter" id="rfilter" role="group" aria-label="Filter questions">${['all','wrong','skipped','marked'].map(f=>`<button data-v="${f}" class="${f==='all'?'on':''}" aria-pressed="${f==='all'}" onclick="setFilter('${f}')">${f[0].toUpperCase()+f.slice(1)} ${cnt(f)}</button>`).join('')}</div><div id="rlist"></div>`;
+  $('rsum').innerHTML=sumHTML();listUpdate();
+  const miss=exam.qs.filter(q=>q.selectedAnswer!==q.correct).length;
+  $('foot').innerHTML=`<button class="btn" onclick="closeTestingInterface()">Done</button>${miss?`<button class="btn red" onclick="retryMistakes()">Retry ${miss} missed</button>`:''}`;
+  viewport.scrollTop=0;refreshIsland();
+}
+function sumHTML(){
+  const st=stats(),C=2*Math.PI*30,pct=Math.max(0,st.marks)/st.max,missed=exam.qs.filter(q=>q.selectedAnswer!==q.correct),by={};let untagged=0;
+  missed.forEach(q=>{if(q.tag)by[q.tag]=(by[q.tag]||0)+1;else untagged++});
+  const rows=TAGS.filter(t=>by[t]).map(t=>`<div class="mrow"><span>${t}</span><span>${by[t]} question${by[t]>1?'s':''}</span></div>`).join('');
+  return `<div class="report-card"><div class="ring-row"><svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--ln)" stroke-width="8"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--good)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div><div class="score-big">${st.marks}<small> / ${st.max}</small></div><div class="sub-s">marks · ${st.acc}% accuracy on attempted</div></div></div>
+  <div class="sum-grid"><div><b style="color:var(--good)">${st.c}</b><span>Correct</span></div><div><b style="color:var(--bad)">${st.w}</b><span>Wrong</span></div><div><b>${st.s}</b><span>Skipped</span></div><div><b>${fmt(exam.used)}</b><span>of ${fmt(exam.secs)}</span></div></div></div>
+  <div class="report-card"><h3>Where you lose marks</h3>${!missed.length?`<div style="color:var(--good);font-weight:600">Perfect run. Nothing to fix.</div>`:`<p class="rsub">${st.w?`Wrong answers cost ${st.w} mark${st.w>1?'s':''}. `:''}Skipped questions cost nothing.${untagged?` Tag the reason on the ${untagged} you haven't tagged yet.`:''}</p>${rows}`}</div>`;
+}
+function tagsHTML(q,k){return TAGS.map(t=>`<button class="tg${q.tag===t?' on':''}" aria-pressed="${q.tag===t}" onclick="tagQ(${k},'${t}')">${t}</button>`).join('')}
+function tagQ(k,t){const q=exam.qs[k];q.tag=q.tag===t?null:t;$('tg-'+k).innerHTML=tagsHTML(q,k);$('rsum').innerHTML=sumHTML();saveExam()}
+function reviewOpts(q){
+  return q.options.map((o,oi)=>{
+    const sel=q.selectedAnswer===oi,right=q.correct===oi;let cls='opt rv',ic='ABCD'[oi],tag='';
+    if(right){cls+=' right';ic=icon('check');tag=sel?'Your answer · correct':'Correct answer'}else if(sel){cls+=' wrong';ic=icon('xmark');tag='Your answer'}else cls+=' dim';
+    return `<div class="${cls}"><span class="lt">${ic}</span><span class="ot">${mathHTML(o)}</span>${tag?`<em class="yt">${tag}</em>`:''}</div>`;
+  }).join('');
+}
+function reviewCard(q,k){
+  const st=q.selectedAnswer===null?'skipped':q.selectedAnswer===q.correct?'correct':'wrong',lbl={skipped:'Skipped',correct:'Correct +'+MARK_RIGHT,wrong:'Wrong −'+(-MARK_WRONG)}[st];
+  return `<div class="q-card still"><div class="q-tags"><span class="q-num">Q${k+1}</span><span class="rs ${st}">${lbl}</span>${q.marked?'<span class="rs mk">Marked</span>':''}<span class="rt">${fmt(q.spent)}</span></div><div class="q-text">${mathHTML(q.question)}</div><div class="opts">${reviewOpts(q)}</div>
+  ${q.solution?`<details class="sol"><summary>Solution</summary><div class="sol-b">${mathHTML(q.solution).replace(/\n/g,'<br>')}</div></details>`:''}
+  <div class="q-actions"><button class="btn sm" onclick="requestRealtimeDoubtSupport(${k})">${icon('bulb')}Explain</button></div>
+  ${st==='correct'?'':`<div class="tagbox"><small>Why did you lose it?</small><div class="tags" id="tg-${k}">${tagsHTML(q,k)}</div></div>`}</div>`;
+}
+function listUpdate(){
+  const f=exam.filter,items=exam.qs.map((q,k)=>[q,k]).filter(([q])=>f==='all'||(f==='wrong'&&q.selectedAnswer!==null&&q.selectedAnswer!==q.correct)||(f==='skipped'&&q.selectedAnswer===null)||(f==='marked'&&q.marked));
+  $('rlist').innerHTML=items.length?items.map(([q,k])=>reviewCard(q,k)).join(''):'<p class="rsub" style="text-align:center;padding:24px 0">Nothing here.</p>';
+}
+function setFilter(f){exam.filter=f;[...$('rfilter').children].forEach(b=>{const on=b.dataset.v===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});listUpdate()}
+function retryMistakes(){
+  const qs=exam.qs.filter(q=>q.selectedAnswer!==q.correct).map(q=>({question:q.question,options:q.options,correct:q.correct,solution:q.solution,mistakeType:q.mistakeType}));
+  const t=exam.title.replace(/ · retry$/,'')+' · retry';openTest(t,qs,{perQ:3,fresh:true});
+}
+
+
 const TESTS=[
-{s:'Physics',n:'Mechanics',c:'#ff9f0a',p:'Generate a mock test for Physics Mechanics'},
-{s:'Physics',n:'Magnetism',c:'#ff3b4e',p:'Generate a mock test for Physics Magnetism'},
-{s:'Chemistry',n:'Organic',c:'#30d158',p:'Generate a mock test for Organic Chemistry'},
-{s:'Chemistry',n:'Physical',c:'#64d2ff',p:'Generate a mock test for Physical Chemistry'},
-{s:'Maths',n:'Calculus',c:'#bf5af2',p:'Generate a mock test for Maths Calculus'},
-{s:'Maths',n:'Algebra',c:'#5fbf93',p:'Generate a mock test for Maths Algebra'}];
-TESTS.forEach(t=>{const b=document.createElement('button');b.className='chip';b.setAttribute('role','listitem');b.innerHTML=`<i style="background:${t.c}"></i>${t.n}<small>${t.s}</small>`;b.onclick=()=>useSuggestion(t.p);$('chips').appendChild(b)});
+{s:'Physics',n:'Mechanics',c:'var(--phy)',p:'Generate a mock test for Physics Mechanics'},
+{s:'Physics',n:'Magnetism',c:'var(--phy)',p:'Generate a mock test for Physics Magnetism'},
+{s:'Chemistry',n:'Organic',c:'var(--chem)',p:'Generate a mock test for Organic Chemistry'},
+{s:'Chemistry',n:'Physical',c:'var(--chem)',p:'Generate a mock test for Physical Chemistry'},
+{s:'Maths',n:'Calculus',c:'var(--math)',p:'Generate a mock test for Maths Calculus'},
+{s:'Maths',n:'Algebra',c:'var(--math)',p:'Generate a mock test for Maths Algebra'}];
+TESTS.forEach(t=>{const b=document.createElement('button');b.className='chip';b.setAttribute('role','listitem');b.innerHTML=`<i style="background:${t.c}"></i>${t.n}<small>${t.s}</small>`;b.onclick=()=>openTestSetup(t.s+' · '+t.n,t.p.replace('Generate a mock test for ',''));$('chips').appendChild(b)});
 
 function launchSend(){sendBtn.classList.remove('fly');void sendBtn.offsetWidth;sendBtn.classList.add('fly');clearTimeout(sendBtn._t);sendBtn._t=setTimeout(()=>sendBtn.classList.remove('fly'),720)}
 async function send(){
   if(glow.classList.contains('busy')){glow.classList.remove('nudge');void glow.offsetWidth;glow.classList.add('nudge');return}
   const text=input.value.trim();if(!text&&!selectedFileObject)return;
   launchSend();
-  const file=selectedFileObject;input.value="";input.style.height="auto";showWelcome(false);
+  const cfg=pendingTest;pendingTest=null;const file=selectedFileObject;input.value="";input.style.height="auto";showWelcome(false);
   const imgUrl=file&&file.type&&file.type.startsWith('image/')?URL.createObjectURL(file):null;
   addMessage(text,"user",false,imgUrl);clearSelectedFile();
   if(!chatSessions.find(c=>c.id===currentChatId)){
@@ -832,7 +993,7 @@ async function send(){
     chatSessions.unshift({id:currentChatId,title,date:Date.now()});localStorage.setItem('helper_buddy_chats',JSON.stringify(chatSessions));renderSidebarList();
   }
   const tId="think-"+Date.now(),t=document.createElement('div');t.id=tId;t.className='msg ai';
-  t.innerHTML=`<span class="mark">${LOGO}</span><div class="ai-text"><div class="thinking"><i></i>Nino is thinking…</div></div>`;
+  t.innerHTML=`<span class="mark">${LOGO}</span><div class="ai-text"><div class="thinking"><i></i>${cfg?'Building your '+cfg.n+'-question test. This can take up to a minute…':'Nino is thinking…'}</div></div>`;
   chat.appendChild(t);scrollEnd();glow.classList.add('busy');updateSendState();
   try{
     const fd=new FormData();fd.append("name",currentChatId);fd.append("interest",text||"General Study Optimization");fd.append("followup",text);if(file)fd.append("file",file);
@@ -882,7 +1043,7 @@ async function send(){
     const trig=data.isTestTrigger||data.IsTestTrigger||data.istesttrigger,qs=data.questions||data.Questions,title=data.testTitle||data.TestTitle||text;
     if(trig&&qs&&qs.length){
       addMessage(data.chatResponse||data.ChatResponse||"I've opened your practice test.","ai",false,null,{title,questions:qs});
-      verificationQuestions=qs.map(q=>({...q,selectedAnswer:null,mistakeType:normMistake(q.mistakeType)}));openTestingInterface(title);
+      openTest(title,qs,cfg);
     }else addMessage(data.response||data.chatResponse||data.ChatResponse||"Nino couldn't answer that just now. Try sending it again.","ai");
   }catch{$(tId)?.remove();addMessage("### Connection problem\n\nCouldn't reach Nino. Check your internet connection, then send your message again.","ai")}
   finally{glow.classList.remove('busy');updateSendState()}
@@ -913,7 +1074,7 @@ document.addEventListener('pointermove',e=>{
 
 /* ---- Dynamic-Island status pill: thinking + live test timer ---- */
 function refreshIsland(){
-  const busy=glow.classList.contains('busy'),timing=examinationActive&&!isReviewMode&&configurator.classList.contains('hidden'),nb=$('navbar');
+  const busy=glow.classList.contains('busy'),timing=examRunning,nb=$('navbar');
   nb.classList.toggle('isl',busy||timing);nb.classList.toggle('timing',!busy&&timing);
   $('island-t').textContent=busy?'Nino is thinking':$('countdown').textContent+' left';
   input.placeholder=busy?'Nino is replying… you can type your next question':PH[phi];
@@ -1023,12 +1184,15 @@ function openFeedback(o){
   o=o||{};fbCtx=o.w?{w:o.w,st:o.st}:null;
   closeModal('settings-modal');
   fbRating=o.rating||0;paintStars();
-  document.querySelectorAll('#seg-fbcat button').forEach(x=>x.classList.toggle('on',x.dataset.v===(o.cat||'other')));
+  setSeg('seg-fbcat',o.cat||'other');
   $('fb-text').value='';$('fb-status').textContent='';
   const c=$('fb-ctx');
-  if(fbCtx){c.textContent='About this answer: '+fbCtx.st.text.replace(/<svg[\s\S]*?<\/svg>/gi,'[diagram]').replace(/[#*_`>$\\]/g,'').replace(/\s+/g,' ').trim().slice(0,160)+'…';c.classList.remove('hidden')}
+  if(fbCtx){
+    let q=fbCtx.w.previousElementSibling;while(q&&!q.classList.contains('user'))q=q.previousElementSibling;
+    const t=q?q.querySelector('.bubble').innerText.trim():'';
+    c.textContent=t?'About the answer to: “'+t.slice(0,120)+(t.length>120?'…':'')+'”':'About this answer';c.classList.remove('hidden')}
   else c.classList.add('hidden');
-  const sb=$('fb-send');sb.disabled=false;sb.textContent='Send feedback';
+  const sb=$('fb-send');sb.disabled=false;sb.classList.remove('saved');sb.textContent='Send feedback';
   openModal('feedback-modal');
 }
 async function submitFeedback(){
@@ -1040,10 +1204,31 @@ async function submitFeedback(){
   const ok=await postFeedback({message:msg,rating:fbRating,category:cat,context:ctx});
   if(ok===true){
     if(fbCtx){if(fbRating>=4)markVote(fbCtx.w,fbCtx.st,1);else if(fbRating&&fbRating<=2)markVote(fbCtx.w,fbCtx.st,-1)}
-    sb.textContent='Sent. Thank you!';setTimeout(()=>{closeModal('feedback-modal');toast('Thanks for the feedback!')},800);
+    sb.classList.add('saved');sb.innerHTML=icon('check')+'Sent. Thank you!';setTimeout(()=>{closeModal('feedback-modal');toast('Thanks for the feedback!')},800);
   }else{sb.disabled=false;sb.textContent='Send feedback';$('fb-status').textContent=typeof ok==='string'?ok:'Couldn’t send. Please try again.'}
 }
 
+/* ---------- Safety: AI replies are cleaned in the browser before they touch the page ---------- */
+const BAD_TAGS=new Set(['script','iframe','frame','frameset','object','embed','applet','link','meta','style','base','form','input','textarea','select','option','button','foreignobject','animate','animatetransform','animatemotion','set','use','image','audio','video','source','portal','template','noscript','dialog']);
+const URL_ATTRS=new Set(['href','xlink:href','src','action','formaction','poster','background','srcset','data']);
+function cleanHTML(html){
+  const d=new DOMParser().parseFromString('<!doctype html><body>'+html,'text/html');
+  const walk=el=>{
+    for(const c of [...el.children]){
+      const t=c.tagName.toLowerCase();
+      if(BAD_TAGS.has(t)){c.remove();continue}
+      for(const a of [...c.attributes]){
+        const n=a.name.toLowerCase(),v=a.value.replace(/[\s\u0000-\u001f]+/g,'');
+        if(n.startsWith('on')||n==='srcdoc'){c.removeAttribute(a.name);continue}
+        if(URL_ATTRS.has(n)&&!(/^(https?:|mailto:|#|\/(?!\/))/i.test(v)||(n==='src'&&/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(v)))){c.removeAttribute(a.name);continue}
+        if(n==='style'&&/url\(|expression|@import|behavior|javascript:|-moz-binding/i.test(a.value)){c.removeAttribute(a.name)}
+      }
+      if(t==='a'){c.setAttribute('rel','noopener noreferrer');c.setAttribute('target','_blank')}
+      walk(c);
+    }
+  };
+  walk(d.body);return d.body.innerHTML;
+}
 /* ---------- Smooth streaming ---------- */
 const nearBottom=()=>chat.scrollHeight-chat.scrollTop-chat.clientHeight<160;
 function aiHtml(text){
@@ -1051,7 +1236,7 @@ function aiHtml(text){
   t=t.replace(/<svg[\s\S]*?<\/svg>/gi,m=>{svgs.push(m);return `%%%SVG_${svgs.length-1}%%%`});
   let h=marked.parse(renderMathFormulas(t));
   svgs.forEach((sv,i)=>{const safe=sv.replace(/stroke="black"/gi,'stroke="currentColor"').replace(/fill="black"/gi,'fill="currentColor"');h=h.replace(new RegExp(`<p>%%%SVG_${i}%%%</p>|%%%SVG_${i}%%%`,'g'),`<div class="svg-card">${safe}</div>`)});
-  return h;
+  return cleanHTML(h);
 }
 /* hide a formula that is still being typed so raw "$x^" never flashes on screen */
 function trimOpenMath(s){
@@ -1148,14 +1333,14 @@ function makeStreamer(box){
   }).observe(sidebar,{attributes:true,attributeFilter:['class']});
 })();
 /* ---------- Mentor style slider: drag it, or use arrow keys (tap already works through pickSeg) ---------- */
-(()=>{
-  const g=$('seg-persona'),btns=[...g.querySelectorAll('button')];let d=null,justDragged=false;
+['seg-persona','seg-fbcat','seg-q','seg-sp'].forEach(id=>{
+  const g=$(id),btns=[...g.querySelectorAll('button')];let d=null,justDragged=false;
   g.addEventListener('pointerdown',e=>{if(e.button)return;d={x:e.clientX,id:e.pointerId,on:false}});
   g.addEventListener('pointermove',e=>{
     if(!d||e.pointerId!==d.id)return;
     if(!d.on){if(Math.abs(e.clientX-d.x)<5)return;d.on=true;g.setPointerCapture(d.id);g.classList.remove('move');g.classList.add('drag')}
     const r=g.getBoundingClientRect(),w=(r.width-8)/btns.length,pos=Math.max(0,Math.min(btns.length-1,(e.clientX-r.left-4)/w-.5));
-    pickSeg('seg-persona',btns[Math.round(pos)]);g.style.setProperty('--pos',pos);
+    pickSeg(id,btns[Math.round(pos)]);g.style.setProperty('--pos',pos);
   });
   const end=()=>{
     if(d&&d.on){g.classList.remove('drag');const i=btns.findIndex(b=>b.classList.contains('on'));g.style.setProperty('--pos',i);justDragged=true;setTimeout(()=>justDragged=false,50)}
@@ -1166,9 +1351,9 @@ function makeStreamer(box){
   g.addEventListener('keydown',e=>{
     const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!step)return;
     e.preventDefault();const i=(btns.findIndex(b=>b.classList.contains('on'))+step+btns.length)%btns.length;
-    pickSeg('seg-persona',btns[i]);btns[i].focus();
+    pickSeg(id,btns[i]);btns[i].focus();
   });
-})();
+});
 /* Escape closes whichever sheet is open */
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))});
 </script>
